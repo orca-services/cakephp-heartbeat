@@ -26,6 +26,10 @@ jobs:
         dependencies:
           - lowest
           - highest
+        include:
+          # The committed lock file must stay installable on the lowest supported PHP version.
+          - php-version: '8.2'
+            dependencies: locked
 
     steps:
       - name: Checkout
