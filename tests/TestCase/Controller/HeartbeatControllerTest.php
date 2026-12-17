@@ -5,6 +5,8 @@ namespace OrcaServices\Heartbeat\Test\TestCase\Controller;
 
 use Cake\Chronos\Chronos;
 use Cake\Collection\Collection;
+use Cake\Core\Configure;
+use Cake\Http\Exception\ForbiddenException;
 use Cake\TestSuite\IntegrationTestTrait;
 use Cake\TestSuite\TestCase;
 use OrcaServices\Heartbeat\Heartbeat\Sensor\Status;
@@ -77,5 +79,74 @@ class HeartbeatControllerTest extends TestCase
         $sensorStatuses->each(function ($sensorStatus) {
             static::assertInstanceOf(Status::class, $sensorStatus);
         });
+    }
+
+    /**
+     * Tests that requests pass if the IP address is allowed or no restriction is configured
+     *
+     * @param array<string>|null $allowedIps The configured IP addresses.
+     * @return void
+     * @dataProvider grantedAccessProvider
+     * @covers ::initialize
+     * @covers \OrcaServices\Heartbeat\Middleware\IpAllowlistMiddleware
+     */
+    public function testIndexGrantsAccess(?array $allowedIps): void
+    {
+        Configure::write('App.Heartbeat.allowedIps', $allowedIps);
+        $this->configRequest(['environment' => ['REMOTE_ADDR' => '192.0.2.10']]);
+
+        $this->get('/heartbeat');
+
+        $this->assertResponseOk();
+    }
+
+    /**
+     * Data provider for testIndexGrantsAccess
+     *
+     * @return array<string, array{array<string>|null}>
+     */
+    public static function grantedAccessProvider(): array
+    {
+        return [
+            'not configured' => [null],
+            'empty array' => [[]],
+            'allowed IP' => [['192.0.2.10']],
+        ];
+    }
+
+    /**
+     * Tests that requests from other IP addresses are rejected on all routes
+     *
+     * @param array<string> $allowedIps The configured IP addresses.
+     * @param string $url The requested URL.
+     * @return void
+     * @dataProvider deniedAccessProvider
+     * @covers ::initialize
+     * @covers \OrcaServices\Heartbeat\Middleware\IpAllowlistMiddleware
+     */
+    public function testIndexDeniesAccess(array $allowedIps, string $url): void
+    {
+        Configure::write('App.Heartbeat.allowedIps', $allowedIps);
+        $this->configRequest(['environment' => ['REMOTE_ADDR' => '192.0.2.10']]);
+        // The plugin has no error templates, so the exception can't be rendered here.
+        $this->disableErrorHandlerMiddleware();
+
+        $this->expectException(ForbiddenException::class);
+
+        $this->get($url);
+    }
+
+    /**
+     * Data provider for testIndexDeniesAccess
+     *
+     * @return array<string, array{array<string>, string}>
+     */
+    public static function deniedAccessProvider(): array
+    {
+        return [
+            'other IP' => [['192.0.2.99'], '/heartbeat'],
+            'other IP, JSON' => [['192.0.2.99'], '/heartbeat.json'],
+            'other IP, fallback route' => [['192.0.2.99'], '/heartbeat/heartbeat/index'],
+        ];
     }
 }
