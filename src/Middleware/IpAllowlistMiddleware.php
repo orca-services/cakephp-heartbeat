@@ -15,8 +15,12 @@ use Psr\Http\Server\RequestHandlerInterface;
  * IP Allowlist Middleware
  *
  * Restricts access to the IP addresses configured in `App.Heartbeat.allowedIps`.
+ *
  * This is to make sure that there is unauthenticated access to Heartbeat,
- * while still protecting possibly sensitive data towards the public
+ * while still protecting possibly sensitive data towards the public.
+ *
+ * For applications behind a proxy, see
+ * [Trusting Proxy Headers](https://book.cakephp.org/5.x/controllers/request-response.html#trusting-proxy-headers)
  */
 class IpAllowlistMiddleware implements MiddlewareInterface
 {
