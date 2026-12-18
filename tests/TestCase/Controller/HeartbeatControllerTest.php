@@ -59,6 +59,7 @@ class HeartbeatControllerTest extends TestCase
      * Tests index with JSON extension
      *
      * @return void
+     * @covers ::viewClasses
      * @covers ::index
      */
     public function testIndexJson(): void
