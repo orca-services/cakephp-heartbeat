@@ -55,10 +55,10 @@ class IpAllowlistMiddleware implements MiddlewareInterface
         $allowedIps = array_merge((array)$allowedIps, self::LOOPBACK_IPS);
 
         assert($request instanceof ServerRequest);
-        if (!in_array($request->clientIp(), $allowedIps, true)) {
-            throw new ForbiddenException();
+        if (in_array($request->clientIp(), $allowedIps, true)) {
+            return $handler->handle($request);
         }
 
-        return $handler->handle($request);
+        throw new ForbiddenException();
     }
 }
