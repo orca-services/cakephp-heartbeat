@@ -34,8 +34,11 @@ class IpAllowlistMiddleware implements MiddlewareInterface
             return $handler->handle($request);
         }
 
+        // Allow local IPs by default
+        $allowedIps = array_merge((array)$allowedIps, ['127.0.0.1', '::1']);
+
         assert($request instanceof ServerRequest);
-        if (!in_array($request->clientIp(), (array)$allowedIps, true)) {
+        if (!in_array($request->clientIp(), $allowedIps, true)) {
             throw new ForbiddenException();
         }
 
