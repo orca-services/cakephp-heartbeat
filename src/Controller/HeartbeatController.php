@@ -7,6 +7,7 @@ use Cake\Core\Configure;
 use Cake\Event\EventInterface;
 use Cake\View\JsonView;
 use OrcaServices\Heartbeat\Heartbeat\Heartbeat;
+use OrcaServices\Heartbeat\Middleware\IpAllowlistMiddleware;
 
 /**
  * Heartbeat Controller
@@ -17,6 +18,16 @@ class HeartbeatController extends AppController
     public function viewClasses(): array
     {
         return [JsonView::class];
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function initialize(): void
+    {
+        parent::initialize();
+
+        $this->middleware(new IpAllowlistMiddleware());
     }
 
     /**
