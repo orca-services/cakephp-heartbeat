@@ -4,7 +4,6 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased](https://github.com/orca-services/cakephp-heartbeat)
 ### Added
-- Add optional config setting `allowedIps` to restrict access to the heartbeat status page by IP address
 
 ### Changed
 
@@ -15,6 +14,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Dependencies
 
 ### Fixed
+
+## [4.2.0](https://github.com/orca-services/cakephp-heartbeat/releases/tag/4.2.0) - 2026-12-18
+### Added
+- Add optional config setting `allowedIps` to restrict access to the heartbeat status page by IP address
 
 ## [4.1.0](https://github.com/orca-services/cakephp-heartbeat/releases/tag/4.1.0) - 2026-10-23
 ### Added
