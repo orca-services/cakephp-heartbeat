@@ -10,7 +10,7 @@ It takes the following subkeys:
 
 - `name` The name of your application (will be used for the title of the heartbeat status page)
 - `environment` The environment of your application (optional).
-- `layout` To override the layout (see below)
+- `layout` To [override the layout](#layout-overriding)
 - `allowedIps` An array of [IPv4/IPv6 addresses that may access the status page](#restricting-access-by-ip)
   (optional)
 - `Sensors` An array of [sensors](#sensors)
