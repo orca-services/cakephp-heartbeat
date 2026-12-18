@@ -21,6 +21,16 @@ use Psr\Http\Server\RequestHandlerInterface;
 class IpAllowlistMiddleware implements MiddlewareInterface
 {
     /**
+     * Loopback or localhost IPs for IPv4 & IPv6, which should never be blocked
+     *
+     * @var array<string>
+     * @link https://en.wikipedia.org/wiki/List_of_reserved_IP_addresses
+     * @link https://en.wikipedia.org/wiki/Loopback#Virtual_loopback_interface
+     * @link https://en.wikipedia.org/wiki/Localhost
+     */
+    protected const LOOPBACK_IPS = ['127.0.0.1', '::1'];
+
+    /**
      * Reject requests from IP addresses that are not allowed.
      *
      * @param ServerRequestInterface $request The request.
@@ -36,7 +46,7 @@ class IpAllowlistMiddleware implements MiddlewareInterface
         }
 
         // Allow local IPs by default
-        $allowedIps = array_merge((array)$allowedIps, ['127.0.0.1', '::1']);
+        $allowedIps = array_merge((array)$allowedIps, self::LOOPBACK_IPS);
 
         assert($request instanceof ServerRequest);
         if (!in_array($request->clientIp(), $allowedIps, true)) {
