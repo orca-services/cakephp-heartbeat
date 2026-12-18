@@ -89,6 +89,7 @@ class HeartbeatControllerTest extends TestCase
      * @dataProvider grantedAccessProvider
      * @covers ::initialize
      * @covers \OrcaServices\Heartbeat\Middleware\IpAllowlistMiddleware
+     * @todo Move to dedcicated IpAllowlistMiddlewareTest.
      */
     public function testIndexGrantsAccess(?array $allowedIps): void
     {
@@ -104,6 +105,7 @@ class HeartbeatControllerTest extends TestCase
      * Data provider for testIndexGrantsAccess
      *
      * @return array<string, array{array<string>|null}>
+     * @todo Move to dedcicated IpAllowlistMiddlewareTest.
      */
     public static function grantedAccessProvider(): array
     {
@@ -123,6 +125,7 @@ class HeartbeatControllerTest extends TestCase
      * @dataProvider deniedAccessProvider
      * @covers ::initialize
      * @covers \OrcaServices\Heartbeat\Middleware\IpAllowlistMiddleware
+     * @todo Move to dedcicated IpAllowlistMiddlewareTest.
      */
     public function testIndexDeniesAccess(array $allowedIps, string $url): void
     {
@@ -140,6 +143,7 @@ class HeartbeatControllerTest extends TestCase
      * Data provider for testIndexDeniesAccess
      *
      * @return array<string, array{array<string>, string}>
+     * @todo Move to dedcicated IpAllowlistMiddlewareTest.
      */
     public static function deniedAccessProvider(): array
     {
