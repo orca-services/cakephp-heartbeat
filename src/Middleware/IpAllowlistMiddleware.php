@@ -41,6 +41,8 @@ class IpAllowlistMiddleware implements MiddlewareInterface
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $allowedIps = Configure::read('App.Heartbeat.allowedIps', []);
+
+        // Do not restrict access if no IPs are whitelisted
         if (empty($allowedIps)) {
             return $handler->handle($request);
         }
