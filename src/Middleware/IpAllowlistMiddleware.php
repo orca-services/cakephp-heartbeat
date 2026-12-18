@@ -15,6 +15,8 @@ use Psr\Http\Server\RequestHandlerInterface;
  * IP Allowlist Middleware
  *
  * Restricts access to the IP addresses configured in `App.Heartbeat.allowedIps`.
+ * This is to make sure that there is unauthenticated access to Heartbeat,
+ * while still protecting possibly sensitive data towards the public
  */
 class IpAllowlistMiddleware implements MiddlewareInterface
 {
