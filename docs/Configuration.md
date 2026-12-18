@@ -18,7 +18,7 @@ $config['App']['Heartbeat'] = [
     'name' => 'My App',
     'environment' => 'Development',
     'layout' => 'heartbeat',
-    'allowedIps' => ['127.0.0.1', '::1'],
+    'allowedIps' => ['192.168.1.1', '2001:0db8:85a3:0000:0000:8a2e:0370:7334'],
     'Sensors' => [
         'Debug-Mode' => [
             'enabled' => true,
@@ -57,15 +57,15 @@ Set `allowedIps` to restrict it to specific IP addresses. All other clients get 
 
 ```php
 $config['App']['Heartbeat'] = [
-    'allowedIps' => ['127.0.0.1', '::1', '192.0.2.10'],
+    'allowedIps' => ['192.168.1.1', '2001:0db8:85a3:0000:0000:8a2e:0370:7334', '192.0.2.10'],
 ];
 ```
 
-- If `allowedIps` is not set or an empty array, access is not restricted.
+- If `allowedIps` has at least one entry access will be restricted to that.
 - Only exact IP addresses are supported, no ranges (e.g. `10.0.0.0/8`) or wildcards.
 
 If your application runs behind a reverse proxy or load balancer, the client IP is the one of the proxy by default.
-In that case, call `$request->setTrustedProxies()` with the IP addresses of your proxies in a middleware of your application.
+In that case, call [`$request->setTrustedProxies()`](https://book.cakephp.org/5.x/controllers/request-response.html#trusting-proxy-headers) with the IP addresses of your proxies in a middleware of your application.
 
 Sensors
 -------
