@@ -5,14 +5,18 @@ General
 -------
 
 The configuration can be set in `App.Heartbeat`.
+
 It takes the following subkeys:
+
 - `name` The name of your application (will be used for the title of the heartbeat status page)
 - `environment` The environment of your application (optional).
 - `layout` To override the layout (see below)
-- `allowedIps` An array of IPv4/IPv6 addresses that may access the status page (optional, [see below](#restricting-access-by-ip))
+- `allowedIps` An array of IPv4/IPv6 addresses that may access the status page
+  (optional, [see below](#restricting-access-by-ip))
 - `Sensors` An array of sensors (see below)
 
 An example configuration for a local development environment would look like this:
+
 ```php
 $config['App']['Heartbeat'] = [
     'name' => 'My App',
@@ -65,7 +69,9 @@ $config['App']['Heartbeat'] = [
 - Only exact IP addresses are supported, no ranges (e.g. `10.0.0.0/8`) or wildcards.
 
 If your application runs behind a reverse proxy or load balancer, the client IP is the one of the proxy by default.
-In that case, call [`$request->setTrustedProxies()`](https://book.cakephp.org/5.x/controllers/request-response.html#trusting-proxy-headers) with the IP addresses of your proxies in a middleware of your application.
+In that case, call
+[`$request->setTrustedProxies()`](https://book.cakephp.org/5.x/controllers/request-response.html#trusting-proxy-headers)
+with the IP addresses of your proxies in a middleware of your application.
 
 Sensors
 -------
@@ -75,6 +81,7 @@ To add your sensor to your status page, you have to add it to your configuration
 The sensor array takes the names of your registered sensors as subkeys, which in turn contain configuration arrays.
 
 Those take the following subkeys:
+
 - `enabled` can be `true` or `false`; to enable or disable a sensor
 - `severity` can be:
     - `Severity::INFORMATIONAL`
@@ -89,7 +96,9 @@ Those take the following subkeys:
 
 Conditional Severity
 --------------------
-Sometimes you may want the severity of a sensor to differ depending on the time of day, day of the week, or any other date-related condition. For example, an API may be critical during business hours when customers are active, but only non-critical on weekends.
+Sometimes you may want the severity of a sensor to differ depending on the time of day, day of the week, or any other
+date-related condition. For example, an API may be critical during business hours when customers are active, but only
+non-critical on weekends.
 
 There are two ways to make it dynamic:
 
