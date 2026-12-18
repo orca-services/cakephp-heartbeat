@@ -66,7 +66,7 @@ $config['App']['Heartbeat'] = [
 ```
 
 - If `allowedIps` has at least one entry access will be restricted to that.
-- Only exact IP addresses are supported, no ranges (e.g. `10.0.0.0/8`) or wildcards.
+- Only exact IP addresses are supported, no ranges (e.g. CIDR notation `10.0.0.0/8`) or wildcards.
 
 If your application runs behind a reverse proxy or load balancer, the client IP is the one of the proxy by default.
 In that case, call
