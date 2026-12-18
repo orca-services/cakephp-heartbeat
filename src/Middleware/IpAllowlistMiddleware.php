@@ -59,6 +59,6 @@ class IpAllowlistMiddleware implements MiddlewareInterface
             return $handler->handle($request);
         }
 
-        throw new ForbiddenException();
+        throw new ForbiddenException('Access denied');
     }
 }
