@@ -13,6 +13,7 @@ It takes the following subkeys:
 - `layout` To [override the layout](#layout-overriding)
 - `allowedIps` An array of [IPv4/IPv6 addresses that may access the status page](#restricting-access-by-ip)
   (optional)
+- `prettyPrintJson` Whether the [JSON output is pretty printed](#json-output) (optional, defaults to the debug mode)
 - `Sensors` An array of [sensors](#sensors)
 
 An example configuration for a local development environment would look like this:
@@ -23,6 +24,7 @@ $config['App']['Heartbeat'] = [
     'environment' => 'Development',
     'layout' => 'heartbeat',
     'allowedIps' => ['192.168.1.1', '2001:0db8:85a3:0000:0000:8a2e:0370:7334'],
+    'prettyPrintJson' => true,
     'Sensors' => [
         'Debug-Mode' => [
             'enabled' => true,
@@ -72,6 +74,19 @@ If your application runs behind a reverse proxy or load balancer, the client IP 
 In that case, call
 [`$request->setTrustedProxies()`](https://book.cakephp.org/5.x/controllers/request-response.html#trusting-proxy-headers)
 with the IP addresses of your proxies in a middleware of your application.
+
+JSON Output
+-----------
+
+The heartbeat status is also available as JSON at `/heartbeat.json`.
+By default, the JSON is pretty printed when debug mode is enabled and minified otherwise to save space.
+Set `prettyPrintJson` to `true` or `false` to override this:
+
+```php
+$config['App']['Heartbeat'] = [
+    'prettyPrintJson' => false,
+];
+```
 
 Sensors
 -------

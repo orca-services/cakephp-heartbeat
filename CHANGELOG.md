@@ -4,8 +4,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased](https://github.com/orca-services/cakephp-heartbeat)
 ### Added
+- Add optional config setting `prettyPrintJson` to control whether the JSON output is pretty printed [#72](https://github.com/orca-services/cakephp-heartbeat/issues/72)
 
 ### Changed
+- JSON output is minified when debug mode is disabled, unless `prettyPrintJson` is set [#72](https://github.com/orca-services/cakephp-heartbeat/issues/72)
 
 ### Dependencies
 
