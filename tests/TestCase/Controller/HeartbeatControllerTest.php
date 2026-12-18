@@ -83,6 +83,52 @@ class HeartbeatControllerTest extends TestCase
     }
 
     /**
+     * Tests that the JSON output is pretty printed or minified depending on configuration and debug mode
+     *
+     * @param bool|null $prettyPrintJson The configured prettyPrintJson value.
+     * @param bool $debug The debug mode.
+     * @param string $expected The expected response body.
+     * @return void
+     * @dataProvider jsonFormattingProvider
+     * @covers ::index
+     */
+    public function testIndexJsonFormatting(?bool $prettyPrintJson, bool $debug, string $expected): void
+    {
+        Configure::write('debug', $debug);
+        Configure::write('App.Heartbeat.prettyPrintJson', $prettyPrintJson);
+
+        $this->get('/heartbeat.json');
+
+        $this->assertResponseOk();
+        static::assertSame($expected, (string)$this->_response->getBody());
+    }
+
+    /**
+     * Data provider for testIndexJsonFormatting
+     *
+     * @return array<string, array{bool|null, bool, string}>
+     */
+    public static function jsonFormattingProvider(): array
+    {
+        $pretty = <<<JSON
+        {
+            "system": {
+                "Heartbeat Status": "OK"
+            },
+            "sensors": []
+        }
+        JSON;
+        $minified = '{"system":{"Heartbeat Status":"OK"},"sensors":[]}';
+
+        return [
+            'not configured, debug on' => [null, true, $pretty],
+            'not configured, debug off' => [null, false, $minified],
+            'enabled, debug off' => [true, false, $pretty],
+            'disabled, debug on' => [false, true, $minified],
+        ];
+    }
+
+    /**
      * Tests that requests pass if the IP address is allowed or no restriction is configured
      *
      * @param array<string>|null $allowedIps The configured IP addresses.

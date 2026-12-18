@@ -7,6 +7,7 @@
  */
 
 use Cake\Collection\Collection;
+use Cake\Core\Configure;
 use OrcaServices\Heartbeat\Heartbeat\Sensor\Status;
 
 $system = [$systemStatus->name => $systemStatus->message];
@@ -30,4 +31,9 @@ $heartbeat = [
     'sensors' => $statuses,
 ];
 
-echo json_encode($heartbeat, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);
+$flags = JSON_THROW_ON_ERROR;
+if (Configure::read('App.Heartbeat.prettyPrintJson', Configure::read('debug'))) {
+    $flags |= JSON_PRETTY_PRINT;
+}
+
+echo json_encode($heartbeat, $flags);
